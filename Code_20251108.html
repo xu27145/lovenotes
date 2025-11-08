@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>温柔提醒飘字效果</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; background: #fff; height: 100vh; }
+        .msg-bubble {
+            position: absolute;
+            padding: 8px 12px;
+            border-radius: 18px;
+            color: #fff;
+            font-size: 16px;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 配置项（可自定义）
+        const config = {
+            name: "郭力宁", // 替换为想要的名字
+            tips: [
+                "记得好好吃饭", "多喝点热水", "不要熬夜", "不要忘记我",
+                "你已经很棒了", "累了就休息一下吧", "有我陪着你", "我一直都在你身边",
+                "慢慢来比较快", "我想见你", "别太勉强自己", "你不是一个人","我们和好吧","要每天开心"
+            ],
+            colors: [
+                "linear-gradient(135deg, #ffb6c1, #ff69b4)",
+                "linear-gradient(135deg, #98fb98, #7cfc00)",
+                "linear-gradient(135deg, #fffacd, #ffd700)",
+                "linear-gradient(135deg, #add8e6, #87ceeb)",
+                "linear-gradient(135deg, #e6e6fa, #9370db)"
+            ],
+            count: 15, // 同时显示的气泡数量
+            speedRange: [6, 15], // 动画时长范围（秒）
+        };
+
+        // 创建消息气泡
+        function createMsgBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+            
+            // 随机选择提示语和颜色
+            const randomTip = config.tips[Math.floor(Math.random() * config.tips.length)];
+            const randomColor = config.colors[Math.floor(Math.random() * config.colors.length)];
+            
+            // 随机位置、速度和旋转角度
+            const left = Math.random() * 100; // 水平位置（%）
+            const speed = config.speedRange[0] + Math.random() * (config.speedRange[1] - config.speedRange[0]);
+            const rotate = Math.random() * 20 - 10; // 旋转角度范围
+            
+            // 设置内容和样式
+            bubble.textContent = `${config.name}，${randomTip}`;
+            bubble.style.background = randomColor;
+            bubble.style.left = `${left}%`;
+            bubble.style.animationDuration = `${speed}s`;
+            bubble.style.transform = `rotate(${rotate}deg)`;
+            
+            // 添加到页面并自动移除
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), speed * 1000);
+        }
+
+        // 定时创建气泡
+        setInterval(createMsgBubble, 400);
+    </script>
+</body>
+</html>
